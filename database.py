@@ -53,3 +53,20 @@ def elimina_film(id):
     conn.execute("Delete from film where id = ?", (id,))
     conn.commit()
     conn.close()
+
+def cerca_genere(genere):
+    # Si connette al file 'film.db'
+    conn = sqlite3.connect("film.db")
+    # Esegue la query SELECT e recupera tutte le righe trovate come lista di tuple
+    righe = conn.execute("SELECT  id, titolo, genere, voto FROM film WHERE genere = ? ", (genere,)).fetchall()
+    # Chiude la connessione al database
+    conn.close()
+    # Crea una lista vuota per contenere gli oggetti Film
+    lista = []
+
+    # Cicla su ogni riga restituita dalla query
+    for r in righe:
+        # Crea un oggetto Film passando i 4 campi della riga e lo aggiunge alla lista
+        lista.append(Film(r[0], r[1], r[2], r[3]))
+    # Restituisce la lista completa di oggetti Film
+    return lista

@@ -1,5 +1,5 @@
 from flask import Flask, render_template, request, redirect
-from database import crea_tabella, leggi_film, aggiungi_film, elimina_film
+from database import crea_tabella, leggi_film, aggiungi_film, elimina_film, cerca_genere
 from file_helper import film_migliore, calcola_media
 
 app = Flask(__name__)
@@ -27,6 +27,17 @@ def aggiungi():
 def elimina(id):
     elimina_film(id)
     return redirect("/")
+
+@app.route("/cerca")
+def cerca():
+    genere = request.args.get("genere")
+    lista = cerca_genere(genere)
+    return render_template(
+        "index.html",
+        film=lista,
+        media=calcola_media(lista),
+        migliore=film_migliore(lista),
+    )
 
 if __name__ == "__main__":
     app.run(debug=True)

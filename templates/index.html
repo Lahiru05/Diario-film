@@ -134,6 +134,7 @@
       </div>
     </div>
 
+
     <!-- FORM PER AGGIUNGERE UN FILM -->
     <div class="card">
       <h2>➕ Aggiungi un film</h2>
@@ -157,6 +158,10 @@
     <!-- ELENCO DEI FILM -->
     <div class="card">
       <h2>📃 I miei film</h2>
+      <form action="/cerca" method="get">
+      <input type="text" id="genere" name="genere"> 
+      <button class="cerca" type="submit">🔍 Cerca</button>
+      </form>
       {% if film %}
         <table>
           <thead>
@@ -194,6 +199,8 @@
         <p class="vuoto">Nessun film ancora. Aggiungine uno qui sopra! 🍿</p>
       {% endif %}
     </div>
+
+
 
   </div>
 </body>
